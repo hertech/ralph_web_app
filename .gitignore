@@ -1,0 +1,50 @@
+# Python code and tests
+app/
+*.py
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Tests
+tests/
+test_*.py
+
+# Python packages
+venv/
+env/
+.venv/
+.eggs/
+*.egg-info/
+dist/
+build/
+*.spec
+
+# Dependencies
+pyproject.toml
+pip-wheel-metadata/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Scripts that generate code
+scripts/
+scripts/__init__.py
+scripts/setup_admin.py
