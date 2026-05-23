@@ -1,0 +1,35 @@
+{
+  "name": "FastAPI Backend PoC",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {},
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.autopep8Path": "/usr/local/py-utils/bin/autopep8",
+        "python.formatting.blackPath": "/usr/local/py-utils/bin/black",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        },
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.isort",
+        "saoudrizwan.claude-dev",
+        "yzane.markdown-pdf"
+      ]
+    }
+  },
+  "forwardPorts": [
+    8000
+  ],
+  "postCreateCommand": "pip install --upgrade pip && pip install -e .",
+  "remoteUser": "vscode"
+}

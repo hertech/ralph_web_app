@@ -1,14 +1,8 @@
 # Python code and tests
-app/
-*.py
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
-# Tests
-tests/
-test_*.py
 
 # Python packages
 venv/
@@ -43,8 +37,3 @@ logs/
 *.db
 *.sqlite
 *.sqlite3
-
-# Scripts that generate code
-scripts/
-scripts/__init__.py
-scripts/setup_admin.py

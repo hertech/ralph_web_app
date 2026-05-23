@@ -1,6 +1,7 @@
 # FastAPI Backend API
 
-A RESTful backend API service built with Python and FastAPI, providing data persistence through SQLite (for PoC) and JWT-based authentication for API security. In production, PostgreSQL would be used instead of SQLite.
+A RESTful backend API service built with Python and FastAPI, providing data persistence through SQLite and JWT-based authentication for API security. In production, PostgreSQL would be used instead of SQLite.
+ This is to demonstrate the basic technology as a Proof of Concept.
 
 ## Language
 
