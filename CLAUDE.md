@@ -4,6 +4,33 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
+## Command Safety Rules
+
+**CRITICAL: Never execute destructive commands like `rm -rf`, `rm -f`, or `rm -r`.**
+
+### Why This Rule Exists
+- Accidental deletion of critical files or directories
+- Permanent data loss with no recovery
+- Unintended deletion when paths are misconfigured
+
+### Safe File Removal Methods
+
+Files must be removed by:
+
+1. **Not committing in the first place** - Use `.gitignore` to exclude unwanted files
+2. **Resetting** - `git reset` to revert files to previous committed state
+3. **Reverting** - `git revert <commit>` to safely undo a commit
+
+### Python/Pip Rules
+
+- **Never install Python packages globally** - Always use a virtual environment (`python -m venv venv`)
+- **Prefer sandboxed/containerized execution** - Use Docker, Poetry, or venv for isolation
+
+See `docs/COMMAND_RULES.md` for full details.
+
+---
+
+
 ## 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
