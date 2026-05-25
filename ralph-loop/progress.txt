@@ -1,6 +1,5 @@
-# WORKING ON: Task 1
-- [ ] Task 1: Create the project skeleton with package structure and configuration files
-- [ ] Task 2: Implement the database layer with SQLite connection and session management
+[x] Task 1: Create the project skeleton with package structure and configuration files
+[x] Task 2: Implement the database layer with SQLite connection and session management
 - [ ] Task 3: Implement the User model with database persistence
 - [ ] Task 4: Implement the Team model with foreign key relationships
 - [ ] Task 5: Implement the Task model with relationships to User and Team
