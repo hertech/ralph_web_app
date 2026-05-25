@@ -2,7 +2,7 @@
 [x] Task 2: Implement the database layer with SQLite connection and session management
 [x] Task 3: Implement the User model with database persistence
 [x] Task 4: Implement the Team model with foreign key relationships
-- [ ] Task 5: Implement the Task model with relationships to User and Team
+[x] Task 5: Implement the Task model with relationships to User and Team
 - [ ] Task 6: Implement request/response validation schemas
 - [ ] Task 7: Implement authentication with bcrypt password hashing and JWT tokens
 - [ ] Task 8: Implement the admin bootstrap script to create initial admin user
