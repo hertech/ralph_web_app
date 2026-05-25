@@ -5,6 +5,11 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(dirname -- "${BASH_SOURCE[0]:-$0}")"
+FULL_PATH="$(cd -- ${SCRIPT_DIR} && pwd)"
+PARENT_DIR="$(dirname -- "${FULL_PATH}")"
+PROJECT_ROOT="$(cd -- "${PARENT_DIR}" && pwd)"
+
 # ISSUE_NUMBER="$1"
 # BRANCH="$2"
 
@@ -19,26 +24,19 @@ set -euo pipefail
 
 set -e
 
-if [ -z "$1" ]; then
+if [[ $# -lt 1 ]] || [[ -z "$1" ]]; then
   echo "Usage: $0 <iterations>"
   exit 1
 fi
+echo "Working dir: ${PROJECT_ROOT}"
+echo "Starting loop. Max. iterations: $1"
 
 # For each iteration, run Claude Code with the following prompt.
 # This prompt is basic, we'll expand it later.
 for ((i=1; i<=$1; i++)); do
-  result=$(cline \
-"@some-plan-file.md @progress.txt \
-1. Decide which task to work on next. \
-This should be the one YOU decide has the highest priority, \
-- not necessarily the first in the list. \
-2. Check any feedback loops, such as types and tests. \
-3. Append your progress to the progress.txt file. \
-4. Make a git commit of that feature. \
-ONLY WORK ON A SINGLE FEATURE. \
-If, while implementing the feature, you notice that all work \
-is complete, output <promise>COMPLETE</promise>. \
-")
+echo "Start loop $i..."
+result=$(cline -v -c "${PROJECT_ROOT}" \
+"@ralph-loop/ralph.md")
 
   echo "$result"
 

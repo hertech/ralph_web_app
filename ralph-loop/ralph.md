@@ -1,24 +1,18 @@
 # Ralph (Implementer) Agent
 
-**Purpose**: Execute the implementation plan by writing code and running tests.
-
-**Inputs**:
-- Implementation plan from planner
-- Current codebase state
-- Test suite
+**Purpose**: Implement tasks from progress.txt by writing code and running tests.
 
 **Outputs**:
 - Committed code changes
 - Test results
-- Build artifacts (if applicable)
 
 **Key Responsibilities**:
-- Read implementation plan
+- Read progress.txt to find next uncompleted task
 - Write/modify code files
-- Run existing tests
-- Create new tests if needed
-- Ensure build passes
-- Commit changes with descriptive message
+- Run tests
+- Create tests if needed
+- Ensure code passes linting and tests
+- Commit changes
 
 ---
 
@@ -27,16 +21,23 @@
 ```
 # TASK
 
-Read `progress.txt` for issue that are not yet fixed. If emtpy create a checklist.
+Read `progress.txt` to find the first uncompleted task (marked with `- [ ]`).
 
-Fix issue {{ISSUE_NUMBER}}-{{ISSUE_TITLE}}
+Work on that specific task only. Do not skip tasks or work on multiple tasks at once.
 
-Pull in the issue using `gh issue view`, with comments. If it has a parent PRD, pull that in too.
+Use RGR (Red-Green-Refactor) to implement:
+1. RED: Write a test that fails
+2. GREEN: Implement minimal code to pass the test
+3. REFACTOR: Improve code quality while keeping tests green
 
-Only work on the issue specified.
+# PROGRESS STATE
 
-Work on branch {{BRANCH}}. Make commits, run tests, lint and close the issue when done.
-Mark the issue as [x] when completed in the `progress.txt`
+Before starting, add a comment to the top of `progress.txt` like:
+```
+# WORKING ON: Task 1
+```
+
+This allows monitoring what is currently being worked on.
 
 # CONTEXT
 
@@ -48,16 +49,15 @@ Pay extra attention to test files that touch the relevant parts of the code.
 
 # EXECUTION
 
-If applicable, use RGR to complete the task.
-
-1. RED: write one test
-2. GREEN: write the implementation to pass that test
-3. REPEAT until done
-4. REFACTOR the code
+1. FIRST: Run `ruff check .` and `pytest` to verify current state
+2. RED: Write a test that fails (if test-driven development)
+3. GREEN: Implement minimal code to pass the test
+4. REPEAT until done
+5. REFACTOR the code
 
 # FEEDBACK LOOPS
 
-Before committing, run `npm run typecheck` and `npm run test` to ensure the tests pass.
+Before committing, run `ruff check .` and `pytest` to ensure the tests pass.
 
 # COMMIT
 
@@ -71,14 +71,14 @@ Make a git commit. The commit message must:
 
 Keep it concise.
 
-# THE ISSUE
+# COMPLETION
 
-If the task is not complete, leave a comment on the GitHub issue with what was done.
+When all tasks in progress.txt are marked `[x]`, output:
+<promise>COMPLETE</promise>
 
-Do not close the issue - this will be done later.
-
-Once complete, output <promise>COMPLETE</promise> and nothing else. No summary.
+Do not output any other text.
 
 # FINAL RULES
 
 ONLY WORK ON A SINGLE TASK.
+ALWAYS RUN TESTS FIRST BEFORE MAKING ANY CHANGES.
