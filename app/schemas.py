@@ -7,7 +7,7 @@ from pydantic import BaseModel, EmailStr, Field
 # ── Team ──────────────────────────────────────────────────────────
 
 class TeamCreate(BaseModel):
-    name: str = Field(..., max_length=100)
+    name: str = Field(..., min_length=1, max_length=100)
 
 
 class TeamRead(BaseModel):
