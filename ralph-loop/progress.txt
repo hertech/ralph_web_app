@@ -3,8 +3,8 @@
 [x] Task 3: Implement the User model with database persistence
 [x] Task 4: Implement the Team model with foreign key relationships
 [x] Task 5: Implement the Task model with relationships to User and Team
-- [ ] Task 6: Implement request/response validation schemas
-- [ ] Task 7: Implement authentication with bcrypt password hashing and JWT tokens
+[x] Task 6: Implement request/response validation schemas
+[x] Task 7: Implement authentication with bcrypt password hashing and JWT tokens
 - [ ] Task 8: Implement the admin bootstrap script to create initial admin user
 - [ ] Task 9: Implement the authentication endpoint (login with JWT response)
 - [ ] Task 10: Implement admin endpoints for user and team management
