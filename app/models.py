@@ -29,8 +29,10 @@ class User(Base):
     team_id: Mapped[int] = mapped_column(ForeignKey("teams.id"))
     created_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(UTC))
 
-    team: Mapped["Team"] = relationship(back_populates="users")  # noqa: F821
-    tasks: Mapped[list["Task"]] = relationship(back_populates="user")
+    team: Mapped["Team"] = relationship(back_populates="users")
+    tasks: Mapped[list["Task"]] = relationship(
+        back_populates="user", foreign_keys="Task.assignee_id"
+    )
 
 
 class Task(Base):
@@ -48,4 +50,4 @@ class Task(Base):
     updated_at: Mapped[datetime] = mapped_column(default=lambda: datetime.now(UTC))
 
     team: Mapped["Team"] = relationship(back_populates="tasks")
-    user: Mapped["User"] = relationship(back_populates="tasks", foreign_keys=[assignee_id])  # noqa: F821
+    user: Mapped["User"] = relationship(back_populates="tasks", foreign_keys=[assignee_id])
