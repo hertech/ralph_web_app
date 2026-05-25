@@ -1,4 +1,6 @@
-"""Tests for the User model with database persistence."""
+"""Tests for the User and Team models with database persistence."""
+
+from datetime import datetime
 
 import pytest
 from sqlalchemy import select
@@ -186,3 +188,195 @@ class TestPasswordHashing:
         long_pass = "a" * 1000
         hashed = hash_password(long_pass)
         assert len(hashed) > 0
+
+
+# ── Team model tests ───────────────────────────────────────────
+
+class TestTeamModelStructure:
+    """Test Team model has correct column definitions."""
+
+    def test_team_has_id_column(self):
+        assert hasattr(Team, "id")
+
+    def test_team_has_name_column(self):
+        assert hasattr(Team, "name")
+
+    def test_team_has_created_at_column(self):
+        assert hasattr(Team, "created_at")
+
+    def test_team_has_users_relationship(self):
+        assert hasattr(Team, "users")
+
+    def test_team_has_tasks_relationship(self):
+        assert hasattr(Team, "tasks")
+
+
+class TestTeamCreation:
+    """Test that Team objects can be created and persisted."""
+
+    @pytest.mark.asyncio
+    async def test_create_team_in_database(self, db_session):
+        """A team can be created and persists to the database."""
+        team = Team(name="New Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        assert team.id is not None
+        assert team.name == "New Team"
+        assert team.created_at is not None
+        assert isinstance(team.created_at, datetime)
+
+    @pytest.mark.asyncio
+    async def test_team_created_at_is_automatic(self, db_session):
+        """The created_at timestamp is automatically set on creation."""
+        team = Team(name="Time Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        assert team.created_at is not None
+
+
+class TestTeamForeignKeys:
+    """Test Team model foreign key relationships with Users and Tasks."""
+
+    @pytest.mark.asyncio
+    async def test_team_users_relationship(self, db_session):
+        """A team can have multiple users and the relationship resolves."""
+        team = Team(name="Relationship Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        user1 = User(
+            email="u1@example.com",
+            hashed_password=hash_password("pass1234"),
+            is_admin=False,
+            team_id=team.id,
+        )
+        user2 = User(
+            email="u2@example.com",
+            hashed_password=hash_password("pass5678"),
+            is_admin=False,
+            team_id=team.id,
+        )
+        db_session.add_all([user1, user2])
+        await db_session.commit()
+
+        # Count users via a query (avoiding lazy-load outside connection context)
+        result = await db_session.execute(select(User).where(User.team_id == team.id))
+        users = result.scalars().all()
+        assert len(users) == 2
+        emails = sorted(u.email for u in users)
+        assert emails == ["u1@example.com", "u2@example.com"]
+
+    @pytest.mark.asyncio
+    async def test_user_back_populates_team(self, db_session):
+        """User.team resolves to the correct team."""
+        team = Team(name="BackPop Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        user = User(
+            email="back@example.com",
+            hashed_password=hash_password("pass9999"),
+            is_admin=False,
+            team_id=team.id,
+        )
+        db_session.add(user)
+        await db_session.commit()
+        await db_session.refresh(user)
+
+        assert user.team is not None
+        assert user.team.id == team.id
+
+    @pytest.mark.asyncio
+    async def test_team_tasks_relationship(self, db_session):
+        """A team can have tasks and the relationship resolves."""
+        team = Team(name="Task Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        user = User(
+            email="creator@example.com",
+            hashed_password=hash_password("pass1111"),
+            is_admin=False,
+            team_id=team.id,
+        )
+        db_session.add(user)
+        await db_session.commit()
+        await db_session.refresh(user)
+
+        from app.models import Task
+
+        task1 = Task(
+            title="First Task",
+            description="Description 1",
+            status="todo",
+            priority="high",
+            team_id=team.id,
+            created_by=user.id,
+            assignee_id=user.id,
+        )
+        task2 = Task(
+            title="Second Task",
+            team_id=team.id,
+            created_by=user.id,
+        )
+        db_session.add_all([task1, task2])
+        await db_session.commit()
+
+        # Count tasks via a query (avoiding lazy-load outside connection context)
+        result = await db_session.execute(select(Task).where(Task.team_id == team.id))
+        tasks = result.scalars().all()
+        assert len(tasks) == 2
+        titles = sorted(t.title for t in tasks)
+        assert titles == ["First Task", "Second Task"]
+
+    @pytest.mark.asyncio
+    async def test_cascade_delete_team_removes_users(self, db_session):
+        """Deleting a team cascades to remove associated users."""
+        from app.models import Task
+
+        team = Team(name="Cascade Team")
+        db_session.add(team)
+        await db_session.commit()
+        await db_session.refresh(team)
+
+        user = User(
+            email="cascade@example.com",
+            hashed_password=hash_password("pass2222"),
+            is_admin=False,
+            team_id=team.id,
+        )
+        db_session.add(user)
+        await db_session.commit()
+        await db_session.refresh(user)
+
+        task = Task(
+            title="Cascade Task",
+            team_id=team.id,
+            created_by=user.id,
+            assignee_id=user.id,
+        )
+        db_session.add(task)
+        await db_session.commit()
+
+        # Delete the team
+        await db_session.delete(team)
+        await db_session.commit()
+
+        # Verify team is gone
+        remaining_team = await db_session.get(Team, team.id)
+        assert remaining_team is None
+
+        # Verify users are gone (cascade)
+        remaining_user = await db_session.get(User, user.id)
+        assert remaining_user is None
+
+        # Verify tasks are gone (cascade)
+        remaining_task = await db_session.get(Task, task.id)
+        assert remaining_task is None
