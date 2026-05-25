@@ -39,6 +39,10 @@ result=$(cline -v -c "${PROJECT_ROOT}" \
 "@ralph-loop/ralph.md")
 
   echo "$result"
+  if [[ "$result" == *"<task>COMPLETE</task>"* ]]; then
+    echo "Task complete. Next agent."
+    continue
+  fi
 
   if [[ "$result" == *"<promise>COMPLETE</promise>"* ]]; then
     echo "PRD complete, exiting."

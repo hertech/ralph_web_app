@@ -18,7 +18,6 @@
 
 ## Prompt
 
-```
 # TASK
 
 Read `progress.txt` to find the first uncompleted task (marked with `- [ ]`).
@@ -33,6 +32,7 @@ Use RGR (Red-Green-Refactor) to implement:
 # PROGRESS STATE
 
 Before starting, add a comment to the top of `progress.txt` like:
+
 ```
 # WORKING ON: Task 1
 ```
@@ -68,6 +68,8 @@ Make a git commit. The commit message must:
 3. Key decisions made
 4. Files changed
 5. Blockers or notes for next iteration
+6. Mark your in progress.txt with `[x]` and remove the comment on top
+7. Emit `<task>COMPLETE</task>` when task is finished. Don't output anything else. Process has stopped by then.
 
 Keep it concise.
 
@@ -80,5 +82,6 @@ Do not output any other text.
 
 # FINAL RULES
 
-ONLY WORK ON A SINGLE TASK.
-ALWAYS RUN TESTS FIRST BEFORE MAKING ANY CHANGES.
+**ONLY WORK ON A SINGLE TASK.**
+
+**ALWAYS RUN TESTS FIRST BEFORE MAKING ANY CHANGES.**
