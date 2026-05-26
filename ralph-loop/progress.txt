@@ -1,5 +1,3 @@
-
-# WORKING ON: Task 8
 [x] Task 1: Create the project skeleton with package structure and configuration files
 [x] Task 2: Implement the database layer with SQLite connection and session management
 [x] Task 3: Implement the User model with database persistence
