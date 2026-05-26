@@ -1,3 +1,5 @@
+
+# WORKING ON: Task 8
 [x] Task 1: Create the project skeleton with package structure and configuration files
 [x] Task 2: Implement the database layer with SQLite connection and session management
 [x] Task 3: Implement the User model with database persistence
@@ -5,7 +7,7 @@
 [x] Task 5: Implement the Task model with relationships to User and Team
 [x] Task 6: Implement request/response validation schemas
 [x] Task 7: Implement authentication with bcrypt password hashing and JWT tokens
-- [ ] Task 8: Implement the admin bootstrap script to create initial admin user
+[x] Task 8: Implement the admin bootstrap script to create initial admin user
 - [ ] Task 9: Implement the authentication endpoint (login with JWT response)
 - [ ] Task 10: Implement admin endpoints for user and team management
 - [ ] Task 11: Implement authenticated endpoints for task CRUD operations
