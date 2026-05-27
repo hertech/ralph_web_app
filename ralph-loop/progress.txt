@@ -6,7 +6,7 @@
 [x] Task 6: Implement request/response validation schemas
 [x] Task 7: Implement authentication with bcrypt password hashing and JWT tokens
 [x] Task 8: Implement the admin bootstrap script to create initial admin user
-[ ] Task 9: Implement the authentication endpoint (login with JWT response)
+- [x] Task 9: Implement the authentication endpoint (login with JWT response)
 - [x] Task 10: Implement admin endpoints for user and team management
 [ ] Task 11: Implement authenticated endpoints for task CRUD operations
 [ ] Task 12: Wire all endpoints together into the main application
