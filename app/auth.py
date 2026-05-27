@@ -3,7 +3,7 @@
 from datetime import UTC, datetime, timedelta
 
 import bcrypt
-from fastapi import Depends, HTTPException, status
+from fastapi import Header, HTTPException, status
 from jose import JWTError, jwt
 from sqlalchemy import select
 
@@ -52,7 +52,7 @@ async def authenticate_user(email: str, password: str) -> User | None:
     return None
 
 
-async def get_current_admin_user(authorization: str = Depends(lambda: "")) -> User:
+async def get_current_admin_user(authorization: str = Header(default="", alias="authorization")) -> User:
     """Extract and validate the Bearer token, returning the current admin user."""
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:
@@ -86,7 +86,7 @@ async def get_current_admin_user(authorization: str = Depends(lambda: "")) -> Us
     return user
 
 
-async def get_current_user(authorization: str = Depends(lambda: "")) -> User:
+async def get_current_user(authorization: str = Header(default="", alias="authorization")) -> User:
     """Extract and validate the Bearer token, returning the current authenticated user."""
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:

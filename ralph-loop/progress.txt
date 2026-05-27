@@ -1,3 +1,4 @@
+# WORKING ON: Task 14
 [x] Task 1: Create the project skeleton with package structure and configuration files
 [x] Task 2: Implement the database layer with SQLite connection and session management
 [x] Task 3: Implement the User model with database persistence
@@ -10,6 +11,6 @@
 - [x] Task 10: Implement admin endpoints for user and team management
 [x] Task 11: Implement authenticated endpoints for task CRUD operations
 [x] Task 12: Wire all endpoints together into the main application
-- [ ] Task 13: Write integration tests for the authentication flow
+- [x] Task 13: Write integration tests for the authentication flow
 - [ ] Task 14: Write integration tests for the complete task management workflow
 - [ ] Task 15: Update project documentation with setup and usage instructions
